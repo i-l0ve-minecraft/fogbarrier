@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fog Barrier — граница мира</title>
+  <link rel="stylesheet" href="/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="login-screen" class="screen">
+  <form id="login-form" class="login-card" autocomplete="off">
+    <div class="logo">FB</div>
+    <h1>Fog Barrier</h1>
+    <p class="subtitle">Панель управления границей мира</p>
+    <label for="token-input">Секретный токен</label>
+    <input id="token-input" type="password" placeholder="Токен из config/fogbarrier.json" autocomplete="off" spellcheck="false">
+    <button type="submit" id="login-btn" class="btn primary wide">Войти</button>
+    <div id="login-error" class="error"></div>
+    <p class="hint">Токен создаётся автоматически при первом запуске сервера и хранится в <code>config/fogbarrier.json</code>.</p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo sm">FB</span>
+      <div>
+        <div class="brand-name">Fog Barrier</div>
+        <div class="brand-sub" id="world-info">…</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="field">
+        <span>Измерение</span>
+        <select id="dimension-select"></select>
+      </label>
+      <label class="checkbox" title="Включённая граница не выпускает игроков наружу">
+        <input type="checkbox" id="enabled-toggle">
+        <span>Граница включена</span>
+      </label>
+      <span class="sep"></span>
+      <button id="undo-btn" class="btn" title="Удалить последнюю точку">↶ Отменить точку</button>
+      <button id="clear-btn" class="btn danger" title="Полностью очистить границу в этом измерении">Очистить</button>
+      <button id="save-btn" class="btn primary" title="Применить границу на сервере">Сохранить</button>
+      <span class="sep"></span>
+      <button id="logout-btn" class="btn ghost" title="Выйти из панели">Выйти</button>
+    </div>
+  </header>
+  <main class="map-wrap">
+    <div id="map"></div>
+    <div class="map-hint">Клик по карте — добавить точку. Точки можно перетаскивать. Линия замыкается автоматически.</div>
+    <div class="status-panel">
+      <div class="status-row"><span class="dot" id="dirty-dot"></span><span id="status-text">Загрузка…</span></div>
+      <div class="status-row muted"><span id="coords-text">X: —, Z: —</span><span id="points-text">Точек: 0</span></div>
+    </div>
+    <div id="toast" class="toast"></div>
+  </main>
+</div>
+
+<script src="/leaflet/leaflet.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

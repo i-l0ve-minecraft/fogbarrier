@@ -1,0 +1,5 @@
+{
+  "fogbarrier.blocked": "Ты достиг границы мира",
+  "death.attack.fogbarrier.unknown": "%1$s умер по неизвестной причине",
+  "death.attack.fogbarrier.unknown.player": "%1$s умер по неизвестной причине"
+}
