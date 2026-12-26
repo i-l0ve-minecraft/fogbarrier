@@ -45,7 +45,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Embedded HTTP admin panel: serves the seed map page and the JSON API, protected by a token session.
+ * Embedded HTTP admin panel: serves the map page and the JSON API, protected by a token session.
  */
 public final class WebPanelServer {
     private static final Logger LOGGER = FogBarrierMod.LOGGER;
@@ -101,6 +101,7 @@ public final class WebPanelServer {
             executor.shutdownNow();
             executor = null;
         }
+        tileService.clear();
     }
 
     // ------------------------------------------------------------------ static files

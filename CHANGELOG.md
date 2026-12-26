@@ -2,6 +2,16 @@
 
 All notable changes to Fog Barrier are documented in this file.
 
+## [1.2.0] - 2026-12-26
+
+### Changed
+- The web panel map is now rendered from the **real generated chunks** stored in the dimension's Anvil region files instead of being drawn from the seed.
+- Terrain, blocks and biomes produced by mods, custom world generation and datapacks are shown as they actually exist in the world.
+- Map tiles show the top non-air block with map colours, biome tint for grass/foliage/water, height shading and neutral dark fill for areas that have not been generated yet.
+- Nether roof bedrock is skipped so the map shows the terrain below the ceiling.
+- The map reads region files directly in background web threads; it never loads or generates chunks and does not affect the server tick loop or world data.
+- Region files are rescanned every few seconds so newly explored areas appear without restarting the server; a compact per-region overview pyramid keeps far zoom levels fast, and detailed zoom levels are built on demand with a bounded cache.
+
 ## [1.1.0] - 2026-12-24
 
 ### Changed
@@ -16,7 +26,7 @@ All notable changes to Fog Barrier are documented in this file.
 
 ### Unchanged
 - Client-side fog at the border (thickens within 48 blocks, nearly opaque at the line).
-- Web panel, biome seed map, config handling (default port 4028, existing config left untouched).
+- Web panel, config handling (default port 4028, existing config left untouched).
 
 ## [1.0.1] - 2026-12-23
 

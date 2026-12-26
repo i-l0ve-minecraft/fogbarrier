@@ -7,7 +7,7 @@ A **Minecraft 1.21.1 / NeoForge 21.1+** mod (server + client) that adds a polygo
 ## Features
 
 - Embedded web panel served by the mod itself (port from the config) — no separate website hosting needed.
-- Biome seed map generated from the **real world seed and the server's biome source** (including modded biomes, if present), without generating chunks.
+- Map of the **real generated world**: tiles are rendered from the chunks stored in the server's region files (blocks, terrain and biomes, including terrain produced by mods and datapacks). Reading the map never loads or generates chunks and does not affect server performance; areas that have not been generated yet are shown in a neutral dark colour.
 - One barrier per dimension (Overworld, Nether, End, etc.).
 - Point-and-click drawing on the map: points are joined and closed automatically. Points can be dragged; there are "Undo point", "Clear", "Save" buttons and an "Enabled" toggle.
 - Clients with the mod installed see dense fog that thickens as they approach the border. Fog is purely visual and does not affect the death mechanic.
@@ -17,8 +17,8 @@ A **Minecraft 1.21.1 / NeoForge 21.1+** mod (server + client) that adds a polygo
 
 ## Installation
 
-1. Build the mod: `gradlew.bat build` (Java 21). The output jar is `build/libs/fogbarrier-1.1.0.jar` (a prebuilt `dist/fogbarrier-1.1.0.jar` is included in the repo).
-2. Put `fogbarrier-1.1.0.jar` into the `mods` folder of the **server** and of **clients** (clients may join without the mod, but then they will not see the fog).
+1. Build the mod: `gradlew.bat build` (Java 21). The output jar is `build/libs/fogbarrier-1.2.0.jar` (a prebuilt `dist/fogbarrier-1.2.0.jar` is included in the repo).
+2. Put `fogbarrier-1.2.0.jar` into the `mods` folder of the **server** and of **clients** (clients may join without the mod, but then they will not see the fog).
 3. Start the server once. This creates:
    - `config/fogbarrier.json` — settings and the generated `adminToken`;
    - a log line `Fog Barrier: generated admin token for the web panel: ...` (printed once, when the token is generated).
@@ -66,6 +66,14 @@ While the barrier is disabled, points can be kept as a draft — they do not aff
 - Within 48 blocks of the border the fog starts to thicken; right at the line, visibility drops almost to zero.
 - The barrier affects players only; mobs and items are not affected.
 
+## Map
+
+The web panel map is built from the dimension's Anvil region files (`<world>/region/r.X.Z.mca`, plus the `DIM-1`/`DIM1` folders for the Nether and the End). The mod reads chunk data directly from disk in background web threads and only decodes the top non-air block of every column (plus its biome tint), so it shows what is actually in the world — custom terrain generation, modded blocks and structures included. The map does not use the world seed to draw terrain.
+
+- Areas with no generated chunks are filled with a neutral dark colour.
+- The map never loads or generates chunks through the server; it only reads files and has no effect on the world or on gameplay.
+- Regions are scanned every few seconds, so newly explored areas appear on the map without restarting the server. Already rendered tiles are cached for the lifetime of the server session.
+
 ## World data
 
 Barriers are stored in `<world>/fogbarrier/barriers.json` and survive server restarts. The file can be backed up together with the world.
@@ -86,7 +94,9 @@ Requires JDK 21. The project uses ModDevGradle and NeoForge `21.1.268`.
 
 Project layout:
 - `src/main/java/dev/fogbarrier/server/WebPanelServer.java` — panel HTTP server and API.
-- `src/main/java/dev/fogbarrier/server/web/TileService.java` — biome map PNG tile generation.
+- `src/main/java/dev/fogbarrier/server/web/TileService.java` — renders PNG map tiles from real region files (overview pyramid + on-demand detail cache).
+- `src/main/java/dev/fogbarrier/server/web/RegionFileHandle.java` — minimal read-only Anvil region file reader (supports external `.mcc` chunks).
+- `src/main/java/dev/fogbarrier/server/web/ChunkTopDecoder.java` — decodes chunk NBT (palettes, biomes, block map colours and biome tints) into a top-block colour/height grid.
 - `src/main/java/dev/fogbarrier/barrier/` — polygon math, validation, barrier storage.
 - `src/main/java/dev/fogbarrier/server/BarrierServerEvents.java` — deadly barrier: 1-block/10-block thresholds, 3-second countdown, sound and particles.
 - `src/main/java/dev/fogbarrier/server/FogBarrierConfig.java` — config loading/creation (port 4028 default, existing file untouched).

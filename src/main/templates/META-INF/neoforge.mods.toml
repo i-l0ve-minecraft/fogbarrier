@@ -9,7 +9,7 @@ displayName="${mod_name}"
 authors="Fog Barrier"
 logoFile="icon.png"
 description='''
-Polygon world barrier with an embedded web map for drawing it. Dense fog thickens near the border, crossing it by 1 block starts a 3-second countdown (rising Warden charge sound and particles), going more than 10 blocks past it kills instantly.
+Polygon world barrier with an embedded web map for drawing it. The map is rendered from the real generated chunks of the world (including terrain from mods and datapacks). Dense fog thickens near the border, crossing it by 1 block starts a 3-second countdown (rising Warden charge sound and particles), going more than 10 blocks past it kills instantly.
 '''
 
 [[dependencies.${mod_id}]]

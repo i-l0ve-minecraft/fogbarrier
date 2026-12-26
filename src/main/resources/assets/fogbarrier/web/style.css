@@ -302,14 +302,14 @@ html, body {
   color: var(--muted);
   font-size: 12px;
   padding: 7px 13px;
-  border-radius: 999px;
+  border-radius: 16px;
   backdrop-filter: blur(6px);
   pointer-events: none;
   z-index: 500;
-  white-space: nowrap;
-  max-width: calc(100% - 24px);
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+  max-width: calc(100% - 120px);
 }
 
 .status-panel {

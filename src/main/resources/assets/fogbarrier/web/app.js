@@ -193,7 +193,7 @@
     };
     dirty = false;
 
-    $('world-info').textContent = `Мир: ${dim.id} · Seed: ${dim.seed}`;
+    $('world-info').textContent = `Мир: ${dim.id} · Карта по реальным чанкам`;
 
     addTileLayer();
     applyView(dim);
